@@ -34,9 +34,11 @@ Tap one button, speak naturally ("jeans leni hai aur kal Python course dekhna ha
 ---
 ## Screenshots
 
-| Receipt | Home | Inbox |
-|---|---|---|
-| ![Receipt](docs/receipt.png) | ![Home](docs/home.png) | ![Inbox](docs/inbox.png) |
+<p align="center">
+  <img src="docs/receipt.png" width="250" alt="Receipt">
+  <img src="docs/home.png" width="250" alt="Home">
+  <img src="docs/inbox.png" width="250" alt="Inbox">
+</p>
 
 ---
 ## How it works
