@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14212b">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Second Brain</title>
+<style>
+:root{--bg:#e9eef0;--card:#fff;--ink:#14212b;--mute:#5b6b76;--line:#d3dce1;--mic:#14212b;--micfg:#fff;--gold:#f2a900;--over:#b3261e;--paper:#fbfaf5;--pink:#14212b}
+@media(prefers-color-scheme:dark){:root{--bg:#10171d;--card:#18222a;--ink:#e6edf2;--mute:#8fa1ad;--line:#26343e;--mic:#f2a900;--micfg:#10171d;--over:#ff8a80}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px 170px}
+h1,h2,.tile b,.ttl{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:30px;margin:0}
+h2{font-size:19px;margin:28px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4px}
+.date{color:var(--mute);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ghost{background:none;border:1px solid var(--line);border-radius:999px;min-height:44px;min-width:44px;padding:0 14px}
+ul{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 12px 4px 4px;margin-bottom:8px;min-height:60px}
+.tick{width:52px;height:52px;flex:none;background:none;border:0;display:grid;place-items:center}
+.tick span{width:26px;height:26px;border:2px solid var(--mute);border-radius:8px;display:block}
+.done .tick span{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 5px var(--card)}
+.done .txt{text-decoration:line-through;color:var(--mute)}
+.txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.txt small{display:block;color:var(--mute);font-size:13px}
+.due{font-size:13px;color:var(--mute);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.due.over{color:var(--over);border-color:var(--over)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font-size:19px}
+.tile span{color:var(--mute);font-size:14px}
+.tile.inbox{border:2px solid var(--gold)}
+.tile.flash,.hd.flash{animation:fl 1.2s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 0 var(--gold)}30%{box-shadow:0 0 0 8px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;border-radius:14px}
+.ttl{font-size:26px;flex:1}
+.empty{color:var(--mute);padding:18px 4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px 0;padding-left:52px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px}
+.chip.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.item-in{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 8px;margin-bottom:10px}
+.flag{color:var(--over);font-size:13px}
+.pend{width:44px;font-size:13px;color:var(--mute);text-align:center}
+.addu{display:flex;gap:8px;margin-bottom:8px}.addu input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:inherit}
+.dock{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 16px calc(env(safe-area-inset-bottom) + 18px);pointer-events:none}
+.dock>*{pointer-events:auto}
+.mic{width:76px;height:76px;border-radius:50%;border:0;background:var(--mic);color:var(--micfg);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.mic svg{width:32px;height:32px}
+.mic.rec{background:var(--gold);color:#14212b;animation:pulse 1.3s infinite}
+.mic.busy{opacity:.75}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,169,0,.6)}100%{box-shadow:0 0 0 22px rgba(242,169,0,0)}}
+.typed{display:none;width:100%;max-width:560px;gap:8px}
+.typed.on{display:flex}
+.typed input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:inherit}
+.slip{width:100%;max-width:420px;background:var(--paper);color:#14212b;padding:14px 16px 22px;font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;box-shadow:0 8px 24px rgba(0,0,0,.3);
+ -webkit-mask:radial-gradient(circle 6px at 8px 100%,#0000 98%,#000) 0 100%/16px 100% repeat-x;mask:radial-gradient(circle 6px at 8px 100%,#0000 98%,#000) 0 100%/16px 100% repeat-x;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.slip p{margin:0 0 4px;overflow-wrap:anywhere}
+.slip .w{color:#9a4d00}
+.slip .e{color:#b3261e}
+.slip .s{color:#5b6b76;font-size:12px;border-top:1px dashed #b9b6aa;margin-top:8px;padding-top:6px}
+.slip .acts{display:flex;gap:8px;margin-top:10px}
+.slip button{border:1px solid #14212b;background:none;border-radius:8px;min-height:40px;padding:0 14px;color:#14212b}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="view"></div>
+<div class="dock">
+  <div id="toast"></div>
+  <form class="typed" id="typed"><input id="typedIn" placeholder="Type karke bhi bol sakta hai" autocomplete="off"><button class="ghost" type="submit">Add</button></form>
+  <div style="display:flex;gap:14px;align-items:center">
+    <button class="ghost" id="kb" aria-label="Type instead">Aa</button>
+    <button class="mic" id="mic" aria-label="Record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <span id="pend" class="pend"></span>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const S={lists:[],view:'home',listId:null,busy:false,blob:null,rec:null,t:null};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,o,retry){
+  o=o||{};o.headers=Object.assign({},o.headers,{'X-Token':localStorage.getItem('sb_token')||''});let r;
+  try{r=await fetch(p,o)}catch(e){const x=new Error('Server se connect nahi ho paaya. Net ya server check kar.');x.net=true;throw x}
+  let d=null;try{d=await r.json()}catch(e){}
+  if(r.status===401&&!retry){const t=prompt('Access token daal (.env ka APP_TOKEN):');if(t){localStorage.setItem('sb_token',t.trim());return api(p,o,true)}}
+  if(!r.ok)throw new Error((d&&d.detail)||('Server error '+r.status));return d}
+const post=(p,b)=>api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+const nm=id=>(S.lists.find(l=>l.id===id)||{}).name||'';
+
+function pd(s){return s.length===10?new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)):new Date(s)}
+function due(o){
+  if(!o||!o.deadline)return null;
+  const d=pd(o.deadline),p=o.deadline_precision||'day',n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-t0)/864e5);
+  const day=dd===0?'Aaj':dd===1?'Kal':d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+  const tm=d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+  let label=p==='exact'?day+', '+tm:p==='day'?day:p==='month'?d.toLocaleDateString('en-IN',{month:'long',year:'numeric'}):String(d.getFullYear());
+  return{label,over:p==='exact'?d<n:p==='day'?dd<0:false};
+}
+function row(it,listName){
+  const d=due(it);
+  return `<li class="row ${it.status==='done'?'done':''}" data-id="${it.id}"><button class="tick" data-act="toggle" aria-label="Done karo"><span></span></button>
+  <div class="txt">${esc(it.text)}${listName?`<small>${esc(listName)}</small>`:''}</div>${d?`<span class="due ${d.over?'over':''}">${esc(d.label)}</span>`:''}</li>`;
+}
+const V=h=>{$('#view').innerHTML=h};
+
+async function home(flashId){
+  S.view='home';
+  const [lists,up]=await Promise.all([api('/lists'),api('/upcoming')]);S.lists=lists;
+  if(!S.me)S.me=await api('/me').catch(()=>({}));
+  const inbox=lists.find(l=>l.id==='inbox'),rest=lists.filter(l=>l.id!=='inbox');
+  const tile=l=>`<button class="tile ${l.id==='inbox'?'inbox':''} ${l.id===flashId?'flash':''}" data-act="open" data-id="${l.id}"><b>${esc(l.name)}</b><span>${l.id==='inbox'?(l.open_count?l.open_count+' check karne hain':'khali'):l.open_count+' baaki'}</span></button>`;
+  V(`<div class="top"><div><h1>Second Brain</h1><div class="date">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}${S.me&&S.me.name&&!S.me.admin?' &middot; '+esc(S.me.name):''}</div></div>${S.me&&S.me.admin?'<button class="ghost" data-act="users">Users</button>':''}</div>
+  <h2>Upcoming</h2>${up.length?`<ul>${up.map(i=>row(i,nm(i.list_id))).join('')}</ul>`:'<div class="empty">Koi deadline nahi. Jab time ya date bologe tab yahan dikhega.</div>'}
+  <h2>Lists</h2><div class="grid">${[inbox,...rest].filter(Boolean).map(tile).join('')}</div>`);
+}
+async function openList(id,flash){
+  if(id==='inbox')return openInbox();
+  S.view='list';S.listId=id;
+  if(!S.lists.length)S.lists=await api('/lists');
+  const items=await api(`/lists/${id}/items`);
+  V(`<div class="hd ${flash?'flash':''}"><button class="ghost" data-act="home" aria-label="Wapas">&larr;</button><span class="ttl">${esc(nm(id))}</span></div>
+  ${items.length?`<ul>${items.map(i=>row(i)).join('')}</ul>`:'<div class="empty">Ye list khali hai. Mic dabake bolo.</div>'}`);
+}
+async function openInbox(){
+  S.view='inbox';
+  if(!S.lists.length)S.lists=await api('/lists');
+  const items=await api('/inbox'),ls=S.lists.filter(l=>l.id!=='inbox');
+  V(`<div class="hd"><button class="ghost" data-act="home" aria-label="Wapas">&larr;</button><span class="ttl">Inbox</span></div>
+  ${items.length?items.map(i=>{const s=i.suggested_list_id;return `<div class="item-in" data-id="${i.id}"><div>${esc(i.text)}</div>${i.needs_review?'<div class="flag">Check kar: shayad kuch chhoot gaya</div>':''}
+  <div class="chips" style="padding-left:0">${s?`<button class="chip pri" data-act="assign" data-list="${s}">${esc(nm(s))}?</button>`:''}${ls.filter(l=>l.id!==s).map(l=>`<button class="chip" data-act="assign" data-list="${l.id}">${esc(l.name)}</button>`).join('')}</div></div>`}).join(''):'<div class="empty">Inbox khali hai. Sab kuch apni list mein hai.</div>'}`);
+}
+const refresh=()=>S.view==='list'?openList(S.listId):S.view==='inbox'?openInbox():S.view==='users'?openUsers():home();
+
+/* receipt: the silent confirmation */
+function line(r){
+  const d=due(r),dd=d?` &#9200; ${esc(d.label)}`:'';
+  switch(r.action){
+    case 'add':return r.to_inbox?`? ${esc(r.text)} &rarr; Inbox${r.suggested_list_id?` (${esc(nm(r.suggested_list_id))}?)`:''}${dd}`:`&#10003; ${esc(r.text)} &rarr; ${esc(r.list_name)}${dd}`;
+    case 'create_list':return `+ Nayi list: ${esc(r.text)}`;
+    case 'complete':return `&#10003; Ho gaya: ${esc(r.text)}`;
+    case 'edit':return `&#9998; ${esc(r.text)}${dd}`;
+    case 'move':return `&#8618; ${esc(r.text)} &rarr; ${esc(r.list_name)}`;
+    case 'delete':return `x Hataya: ${esc(r.text)}`;
+    default:return `&#9873; Inbox mein rakha: ${esc((r.text||'').slice(0,60))}`;
+  }
+}
+function toast(html,ms){clearTimeout(S.t);$('#toast').innerHTML=html?`<div class="slip" role="status">${html}</div>`:'';if(html&&ms)S.t=setTimeout(()=>toast(''),ms)}
+function receipt(out){
+  const rows=out.results.filter(r=>r.action!=='show').map(r=>`<p>${line(r)}</p>`).join('');
+  const warns=(out.warnings||[]).map(w=>`<p class="w">! ${esc(w)}</p>`).join('');
+  if(!rows&&!warns)return;
+  const heard=out.transcript?`<p class="s">Suna: ${esc(out.transcript.slice(0,240))}</p>`:'';
+  toast(rows+warns+heard+`<div class="acts"><button data-act="undo" data-batch="${out.batch_id}">Undo</button><button data-act="x">Theek hai</button></div>`,(out.warnings||[]).length?12000:7000);
+}
+function afterVoice(out){
+  if(navigator.vibrate)navigator.vibrate(25);
+  receipt(out);
+  api('/lists').then(l=>{S.lists=l;out.show_list_id?openList(out.show_list_id,true):refresh()});
+}
+
+/* mic */
+function micState(s){const m=$('#mic');m.classList.toggle('rec',s==='rec');m.classList.toggle('busy',s==='busy');m.setAttribute('aria-label',s==='rec'?'Recording band karo':'Record')}
+const QUEUED='<p class="w">Net nahi hai. Save kar liya, net aate hi bhej dunga.</p><div class="acts"><button data-act="x">Theek hai</button></div>';
+const errToast=(m,retry)=>toast(`<p class="e">${esc(m)}</p><div class="acts">${retry?'<button data-act="retry">Dobara bhej</button>':''}<button data-act="x">Band</button></div>`);
+async function sendAudio(b,at){
+  S.busy=true;micState('busy');
+  const ext=b.type.includes('mp4')?'m4a':b.type.includes('ogg')?'ogg':'webm',fd=new FormData();fd.append('file',b,'voice.'+ext);fd.append('spoken_at',at);
+  try{const out=await api('/voice/audio',{method:'POST',body:fd});S.blob=null;afterVoice(out)}
+  catch(e){if(e.net){S.blob=null;await qAdd({type:'audio',blob:b,ext,at});pend();toast(QUEUED)}else errToast(e.message,true)}
+  S.busy=false;micState('');
+}
+async function micToggle(){
+  if(S.busy)return;
+  if(S.rec&&S.rec.state==='recording'){S.rec.stop();return}
+  let st;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){toast('<p class="e">Mic nahi mila. Browser mein mic allow kar, aur page localhost ya HTTPS pe khol. Tab tak neeche Aa se type kar sakta hai.</p><div class="acts"><button data-act="x">Theek hai</button></div>');return}
+  const ch=[],r=new MediaRecorder(st);S.rec=r;
+  r.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  r.onstop=()=>{st.getTracks().forEach(t=>t.stop());S.blob=new Blob(ch,{type:r.mimeType||'audio/webm'});S.at=new Date().toISOString();micState('');sendAudio(S.blob,S.at)};
+  r.start();micState('rec');toast('');if(navigator.vibrate)navigator.vibrate(15);
+}
+
+/* admin: friends/users */
+async function openUsers(){
+  S.view='users';
+  const us=await api('/admin/users');
+  V(`<div class="hd"><button class="ghost" data-act="home" aria-label="Wapas">&larr;</button><span class="ttl">Users</span></div>
+  <form class="addu" id="addu"><input id="uname" placeholder="Dost ka naam" autocomplete="off"><button class="ghost" type="submit">Add</button></form>
+  <div class="empty" style="padding:6px 4px 14px">Har dost ki list alag hoti hai. Token sirf ek baar dikhta hai.</div>
+  ${us.length?`<ul>${us.map(u=>`<li class="row" data-id="${u.id}"><div class="txt">${esc(u.name)}<small>${u.disabled?'Band':'Chalu'} &middot; aaj ${u.today} commands</small></div>
+  <button class="chip" data-act="utoggle" data-off="${u.disabled?0:1}">${u.disabled?'Chalu karo':'Band karo'}</button> <button class="chip" data-act="ureset">Naya token</button> <button class="chip" data-act="udelete">Hatao</button></li>`).join('')}</ul>`:'<div class="empty">Abhi koi dost add nahi hai.</div>'}`);
+}
+function shareToken(name,token){
+  S.share=`Second Brain test ke liye (${name}):\n1) Phone ke Chrome mein ye kholo: ${location.origin}\n2) Token daalo: ${token}\n3) Menu mein Add to Home screen karo\nMic ko Allow karna.`;
+  toast(`<p>${esc(name)} ka token (sirf abhi dikhega):</p><p><b>${esc(token)}</b></p><div class="acts"><button data-act="copyshare">Message copy karo</button><button data-act="x">Theek hai</button></div>`);
+}
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='addu')return;e.preventDefault();
+  const n=$('#uname').value.trim();if(!n)return;
+  try{const u=await post('/admin/users',{name:n});shareToken(u.name,u.token);openUsers()}catch(err){errToast(err.message)}
+});
+
+/* events */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,li=b.closest('[data-id]'),id=li&&li.dataset.id;
+  try{
+    if(a==='open'){openList(b.dataset.id)}
+    else if(a==='home'){home()}
+    else if(a==='toggle'){await post(`/items/${id}/toggle`);refresh()}
+    else if(a==='assign'){await post(`/inbox/${id}/assign`,{list_id:b.dataset.list});S.lists=await api('/lists');openInbox()}
+    else if(a==='undo'){await post(`/undo?batch_id=${b.dataset.batch}`);toast('<p>Undo ho gaya.</p>',2500);S.lists=await api('/lists');refresh()}
+    else if(a==='retry'){if(S.blob){toast('');sendAudio(S.blob,S.at)}}
+    else if(a==='users'){openUsers()}
+    else if(a==='utoggle'){await post(`/admin/users/${id}/${b.dataset.off==='1'?'disable':'enable'}`);openUsers()}
+    else if(a==='ureset'){const u=await post(`/admin/users/${id}/reset`);shareToken(u.name,u.token)}
+    else if(a==='udelete'){const nm=li.querySelector('.txt').firstChild.textContent;if(confirm(nm+' ka poora data hamesha ke liye hat jayega. Pakka hatana hai?')){await api('/admin/users/'+id,{method:'DELETE'});toast('<p>'+esc(nm)+' hat gaya.</p>',2500);openUsers()}}
+    else if(a==='copyshare'){try{await navigator.clipboard.writeText(S.share);b.textContent='Copy ho gaya'}catch(e){b.textContent='Copy nahi hua, token haath se likh le'}}
+    else if(a==='x'){toast('')}
+  }catch(err){toast(`<p class="e">${esc(err.message)}</p><div class="acts"><button data-act="x">Theek hai</button></div>`)}
+});
+$('#mic').addEventListener('click',micToggle);
+$('#kb').addEventListener('click',()=>{const f=$('#typed');f.classList.toggle('on');if(f.classList.contains('on'))$('#typedIn').focus()});
+$('#typed').addEventListener('submit',async e=>{
+  e.preventDefault();const i=$('#typedIn'),t=i.value.trim();if(!t||S.busy)return;
+  S.busy=true;micState('busy');
+  const at=new Date().toISOString();
+  try{const out=await post('/voice',{transcript:t,spoken_at:at});i.value='';afterVoice(out)}
+  catch(err){if(err.net){await qAdd({type:'text',text:t,at});i.value='';pend();toast(QUEUED)}else errToast(err.message)}
+  S.busy=false;micState('');
+});
+/* offline queue: commands wait in IndexedDB until the server is reachable */
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('sb',1);r.onupgradeneeded=()=>r.result.createObjectStore('q',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=async(m,f)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('q',m),r=f(t.objectStore('q'));t.oncomplete=()=>res(r.result);t.onerror=()=>rej(t.error)})};
+const qAdd=o=>tx('readwrite',s=>s.add(o)),qAll=()=>tx('readonly',s=>s.getAll()),qDel=k=>tx('readwrite',s=>s.delete(k));
+async function pend(){try{const n=(await qAll()).length;$('#pend').textContent=n?'\u23F3'+n:''}catch(e){}}
+async function flush(){
+  if(S.flushing||S.busy)return;S.flushing=true;
+  try{for(const q of await qAll()){
+    try{let out;
+      if(q.type==='audio'){const fd=new FormData();fd.append('file',q.blob,'voice.'+q.ext);fd.append('spoken_at',q.at);out=await api('/voice/audio',{method:'POST',body:fd})}
+      else out=await post('/voice',{transcript:q.text,spoken_at:q.at});
+      await qDel(q.id);afterVoice(out)}
+    catch(e){if(e.net)break;await qDel(q.id);errToast('Queue ka ek item fail hua: '+e.message)}
+  }}finally{S.flushing=false;pend()}
+}
+addEventListener('online',flush);setInterval(flush,30000);pend();flush();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if(new URLSearchParams(location.search).get('rec'))setTimeout(micToggle,500);
+new ResizeObserver(()=>{$('.wrap').style.paddingBottom=($('.dock').offsetHeight+28)+'px'}).observe($('.dock'));
+home().catch(e=>V(`<div class="empty">${esc(e.message)}</div>`));
+</script>
+</body>
+</html>

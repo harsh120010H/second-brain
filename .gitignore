@@ -1,0 +1,11 @@
+.env
+brain.db
+__pycache__/
+.pytest_cache/
+venv/
+
+venv/
+data/
+*.pem
+*.db
+.env

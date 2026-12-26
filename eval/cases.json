@@ -1,0 +1,33 @@
+[
+ {"tag": "real", "say": "Mujhe ek black colour ki cotton track pant kharidni hai shayad h&m ya bonkers se also ek sports material ki bhi leni hai woh nike se lunga",
+  "expect": {"adds": 2, "lists": {"pant": "Shopping"}, "deadlines": {"pant": null}}},
+ {"tag": "real", "say": "Mujhe sports shoes bhi kharidne hai dekhte hai mere dimaag mai abhi options mai hai cdc ke ya fir new balance 550 ya phir as usual nike",
+  "expect": {"adds": 1, "lists": {"shoes": "Shopping"}, "deadlines": {"shoes": null}}},
+ {"tag": "real", "say": "Mujhe Claude ke 101 and aage ke ceritifcations month end se pehle khatam krne hai",
+  "expect": {"adds": [1, 2], "lists": {"claude": "Learning|Goals & Projects"}, "deadlines": {"claude": {"p": "day", "date": "month_end"}}}},
+ {"tag": "real", "say": "1 jan ko mujhe Accounts ki mock test likhni hai usk epehle mujhe Shriya ko call krna hai",
+  "expect": {"adds": 2, "lists": {"shriya": "Errands"}, "deadlines": {"mock": {"p": "day", "date": "2027-01-01"}, "shriya": {"p": "day", "date": "2026-12-31|2027-01-01"}}}},
+ {"tag": "real", "say": "aaj aata lana hai dukaan 9pm ko ban dhoti hai usse pehle",
+  "expect": {"adds": 1, "lists": {"aata": "Shopping|Errands"}, "deadlines": {"aata": {"p": "exact", "date": "today", "hour_max": 21}}}},
+ {"tag": "real", "say": "Groceries ki list banao and usme apple 1kg, banana 2 dozen, Avocado 3pcs nai ek kaam kro 3 nai 4 krdo",
+  "expect": {"create_list": true, "adds": 3, "lists": {"apple": "Groceries", "banana": "Groceries", "avocado": "Groceries"}, "text_has": {"avocado": "4"}}},
+ {"tag": "real", "say": "kal Raat ko turf pe jane ka plan hai 7pm",
+  "expect": {"adds": 1, "deadlines": {"turf": {"p": "exact", "date": "tomorrow", "hour": 19}}}},
+ {"tag": "real+edit", "say": ["kal Raat ko turf pe jane ka plan hai 7pm", "kal ka turf ka plan postpone ho gaya hai to sunday morning 6pm"],
+  "expect": {"adds": 0, "edits": 1, "deadlines": {"turf": {"date": "next_sunday"}}, "warn": true}},
+
+ {"tag": "multi", "say": ["jeans leni hai", "jeans le li"], "expect": {"adds": 0, "completes": 1}},
+ {"tag": "multi", "say": ["charger lena hai", "charger ko errands mein daal do"], "expect": {"adds": 0, "moves": 1, "lists": {"charger": "Errands"}}},
+ {"tag": "multi", "say": ["doodh lena hai", "doodh wala hata do"], "expect": {"adds": 0, "deletes": 1}},
+ {"tag": "multi", "say": ["aaj raat 9pm laundry se kapde laane hai", "laundry wala 9 baje nahi 10 baje kar do"],
+  "expect": {"adds": 0, "edits": 1, "deadlines": {"laundry": {"p": "exact", "hour": 22}}}},
+
+ {"tag": "regress", "say": "jeans leni hai aur kal Python course dekhna hai",
+  "expect": {"adds": 2, "deadlines": {"python": {"p": "day", "date": "tomorrow"}, "jeans": null}}},
+ {"tag": "regress", "say": "Goa Trip ki nayi list bana aur sunscreen add kar", "expect": {"create_list": true, "adds": 1}},
+ {"tag": "regress", "say": "Goa trip ke liye sunscreen lena hai", "expect": {"create_list": false, "adds": 1}},
+ {"tag": "regress", "say": "shopping list dikha", "expect": {"show": true, "adds": 0}},
+ {"tag": "regress", "say": "wo wali cheez leni hai", "expect": {"inbox": true, "adds": 1}},
+ {"tag": "regress", "say": "dudh, ande aur bread lene hai", "expect": {"adds": 3}},
+ {"tag": "regress", "say": "मुझे कल जिम जाना है और जींस खरीदनी है", "expect": {"adds": 2}}
+]
