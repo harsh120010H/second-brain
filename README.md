@@ -32,7 +32,13 @@ Tap one button, speak naturally ("jeans leni hai aur kal Python course dekhna ha
 | "9 baje nahi 10 baje kar do" | Edits the existing item's time |
 
 ---
+## Screenshots
 
+| Receipt | Home | Inbox |
+|---|---|---|
+| ![Receipt](docs/receipt.png) | ![Home](docs/home.png) | ![Inbox](docs/inbox.png) |
+
+---
 ## How it works
 
 ```mermaid
