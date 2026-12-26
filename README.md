@@ -189,4 +189,4 @@ Never commit `.env`, `*.db`, `data/` or private keys. They are in `.gitignore`.
 
 ## License
 
-Not decided yet. All rights reserved for now.
+MIT. See [LICENSE](LICENSE).
